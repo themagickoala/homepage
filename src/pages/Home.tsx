@@ -21,6 +21,12 @@ export function Home() {
         <Link to="/beast-quest" className="game-link">
           <div className="game-card">
             <h2>🐉 Beast Quest</h2>
+            <p>A new Beast Quest built with Phaser!</p>
+          </div>
+        </Link>
+        <Link to="/beast-quest-prototype" className="game-link">
+          <div className="game-card">
+            <h2>🐉 Beast Quest Prototype</h2>
             <p>Battle Ferno the Fire Dragon in this isometric RPG demo!</p>
           </div>
         </Link>

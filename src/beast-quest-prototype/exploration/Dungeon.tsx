@@ -141,6 +141,12 @@ export function Dungeon({
           submerged_passage: 'submerged_passage',
           coral_tunnel: 'coral_tunnel',
           sepron_depths: 'coral_tunnel',
+          // Arcta's dungeon
+          jungle_entrance: 'jungle_entrance',
+          ancient_ruins: 'ancient_ruins',
+          vine_crossing: 'vine_crossing',
+          stone_ridge: 'stone_ridge',
+          arcta_domain: 'stone_ridge',
         }
         const zoneId = zoneMap[currentRoom.id] || 'cave_entrance'
 

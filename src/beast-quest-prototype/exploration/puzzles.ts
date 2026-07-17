@@ -32,6 +32,20 @@ export const DUNGEON_PUZZLES: Record<string, Puzzle> = {
     },
   },
 
+  // Arcta's dungeon
+  vine_bridges: {
+    id: 'vine_bridges',
+    type: 'switch',
+    entities: ['vine_switch_1', 'vine_switch_2', 'vine_switch_3'],
+    targetId: 'vine_gate',
+    solved: false,
+    requiredState: {
+      vine_switch_1: true,
+      vine_switch_2: true,
+      vine_switch_3: true,
+    },
+  },
+
   // Sepron's dungeon
   tidal_locks: {
     id: 'tidal_locks',
@@ -155,6 +169,10 @@ function getChestContents(chestId: string): string[] {
     'tidal_cavern_chest_1': ['potion', 'potion', 'antidote'],
     'tidal_cavern_chest_2': ['ether', 'ice_shard'],
     'coral_tunnel_chest': ['hi_potion', 'tidal_pendant'],
+    // Arcta's dungeon
+    'ancient_ruins_chest_1': ['potion', 'potion', 'jungle_herb'],
+    'ancient_ruins_chest_2': ['ether', 'antidote'],
+    'stone_ridge_chest': ['hi_potion', 'ancient_pendant'],
   }
 
   return contents[chestId] || ['potion']
@@ -182,6 +200,8 @@ export function getPuzzleHint(puzzleId: string): string {
       'Two ancient switches must be activated to lower the bridge.',
     tidal_locks:
       'Three ancient tidal locks must be opened to drain the passage.',
+    vine_bridges:
+      'Three vine mechanisms must be triggered to lower the rope bridges.',
   }
 
   return hints[puzzleId] || 'An ancient mechanism blocks the way.'

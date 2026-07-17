@@ -28,17 +28,13 @@ export function WorldMap({ worldMapState, flags, onTravel, onOpenMenu }: WorldMa
   const [travelConfirm, setTravelConfirm] = useState(false)
 
   const visibleLocations = getVisibleLocations(worldMapState.discoveredLocations)
-  const currentLocation = WORLD_MAP_LOCATIONS[worldMapState.currentLocationId]
   const selectedLocation = WORLD_MAP_LOCATIONS[selectedLocationId]
 
-  // Get selectable locations (current + connected unlocked ones)
-  const selectableIds = [
-    worldMapState.currentLocationId,
-    ...(currentLocation?.connectedTo || []).filter((id) => {
-      const loc = WORLD_MAP_LOCATIONS[id]
-      return loc && (!loc.unlockCondition || flags[loc.unlockCondition])
-    }),
-  ]
+  // Get selectable locations (all discovered + unlocked locations)
+  const selectableIds = worldMapState.discoveredLocations.filter((id) => {
+    const loc = WORLD_MAP_LOCATIONS[id]
+    return loc && (!loc.unlockCondition || flags[loc.unlockCondition])
+  })
 
   // Animation loop
   useEffect(() => {

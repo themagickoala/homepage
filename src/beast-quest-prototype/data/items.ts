@@ -288,6 +288,49 @@ export const ITEMS: Record<string, Item> = {
     effect: { type: 'heal_mp', value: 30 },
   },
 
+  // --- Arcta's Dungeon Items ---
+
+  iron_vine_sword: {
+    id: 'iron_vine_sword',
+    name: 'Iron Vine Sword',
+    description: 'A blade forged from jungle iron, wound with enchanted vines',
+    type: 'weapon',
+    value: 700,
+    stackable: false,
+    maxStack: 1,
+    equipStats: { attack: 20, maxHp: 5 },
+  },
+  hunters_longbow: {
+    id: 'hunters_longbow',
+    name: "Hunter's Longbow",
+    description: 'A powerful longbow favored by jungle hunters',
+    type: 'weapon',
+    value: 650,
+    stackable: false,
+    maxStack: 1,
+    equipStats: { attack: 17, speed: 6 },
+  },
+  ancient_pendant: {
+    id: 'ancient_pendant',
+    name: 'Ancient Pendant',
+    description: 'An amulet recovered from the ancient ruins, radiating old magic',
+    type: 'accessory',
+    value: 400,
+    stackable: false,
+    maxStack: 1,
+    equipStats: { maxHp: 15, defense: 5 },
+  },
+  jungle_herb: {
+    id: 'jungle_herb',
+    name: 'Jungle Herb',
+    description: 'A potent herb found deep in the dark jungle. Restores 80 HP',
+    type: 'consumable',
+    value: 60,
+    stackable: true,
+    maxStack: 99,
+    effect: { type: 'heal_hp', value: 80 },
+  },
+
   // --- Key Items ---
 
   dungeon_key: {

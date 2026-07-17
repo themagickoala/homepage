@@ -32,6 +32,14 @@ export const ENEMY_COLORS: Record<string, { primary: string; secondary: string; 
   frost_serpent: { primary: '#4a9acc', secondary: '#2a7aaa', outline: '#1a5a8a' },
   aqua_guardian: { primary: '#1a6a8a', secondary: '#0a4a6a', outline: '#0a3a5a' },
   sepron: { primary: '#0a5a9a', secondary: '#0a3a7a', outline: '#0a2a5a' },
+  // Arcta dungeon enemies
+  forest_spider: { primary: '#4a6a2a', secondary: '#2a4a1a', outline: '#1a2a0a' },
+  jungle_troll: { primary: '#3a5a2a', secondary: '#5a8a3a', outline: '#1a2a0a' },
+  stone_golem_jungle: { primary: '#5a5a4a', secondary: '#7a6a4a', outline: '#2a2a1a' },
+  vine_lurker: { primary: '#4a8a2a', secondary: '#2a5a1a', outline: '#1a3a0a' },
+  forest_guardian: { primary: '#2a5a1a', secondary: '#4a8a2a', outline: '#0a2a00' },
+  giant_ape: { primary: '#4a3a2a', secondary: '#6a5a3a', outline: '#1a0a00' },
+  arcta: { primary: '#5a4a3a', secondary: '#7a6a4a', outline: '#2a1a0a' },
 }
 
 // Sprite dimensions
@@ -651,6 +659,376 @@ export function drawEnemySprite(
     ctx.arc(x - 4, y - 20 + pulse, 3, 0, Math.PI * 2)
     ctx.arc(x + 4, y - 20 + pulse, 3, 0, Math.PI * 2)
     ctx.fill()
+  } else if (enemyId === 'forest_spider') {
+    // Forest spider - larger spider with green markings
+    ctx.fillStyle = colors.primary
+    ctx.beginPath()
+    ctx.arc(x, y - 2, 12, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Green abdomen marking
+    ctx.fillStyle = colors.secondary
+    ctx.beginPath()
+    ctx.arc(x, y - 2, 6, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Legs (8 total)
+    ctx.strokeStyle = colors.outline
+    ctx.lineWidth = 2
+    for (let i = 0; i < 4; i++) {
+      const angle = (i * Math.PI) / 4 + Math.sin(animationFrame * 0.25) * 0.15
+      const legLength = 14 + Math.sin(animationFrame * 0.3 + i) * 2
+      ctx.beginPath()
+      ctx.moveTo(x - 9, y - 4 + i * 4)
+      ctx.lineTo(x - 9 - Math.cos(angle) * legLength, y - 4 + i * 4 - Math.sin(angle) * legLength)
+      ctx.stroke()
+      ctx.beginPath()
+      ctx.moveTo(x + 9, y - 4 + i * 4)
+      ctx.lineTo(x + 9 + Math.cos(angle) * legLength, y - 4 + i * 4 - Math.sin(angle) * legLength)
+      ctx.stroke()
+    }
+
+    // Red eyes
+    ctx.fillStyle = '#ff2200'
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath()
+      ctx.arc(x - 4 + i * 4, y - 6, 1.5, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Fangs
+    ctx.fillStyle = '#ffdd88'
+    ctx.beginPath()
+    ctx.moveTo(x - 4, y + 2)
+    ctx.lineTo(x - 2, y + 8)
+    ctx.lineTo(x, y + 2)
+    ctx.moveTo(x, y + 2)
+    ctx.lineTo(x + 2, y + 8)
+    ctx.lineTo(x + 4, y + 2)
+    ctx.fill()
+  } else if (enemyId === 'jungle_troll') {
+    // Jungle troll - hunched brute with long arms
+    const sway = Math.sin(animationFrame * 0.12) * 2
+
+    // Hunched body
+    ctx.fillStyle = colors.primary
+    ctx.beginPath()
+    ctx.ellipse(x, y - 4 + sway, 18, 14, 0.2, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Head (small, forward-jutting)
+    ctx.fillStyle = colors.secondary
+    ctx.beginPath()
+    ctx.ellipse(x - 12, y - 14 + sway, 11, 9, -0.4, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Jaw / underbite with tusks
+    ctx.fillStyle = colors.primary
+    ctx.beginPath()
+    ctx.ellipse(x - 14, y - 8 + sway, 7, 5, -0.3, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = '#ffffaa'
+    ctx.beginPath()
+    ctx.moveTo(x - 18, y - 6 + sway)
+    ctx.lineTo(x - 20, y - 1 + sway)
+    ctx.lineTo(x - 16, y - 5 + sway)
+    ctx.closePath()
+    ctx.fill()
+    ctx.beginPath()
+    ctx.moveTo(x - 12, y - 5 + sway)
+    ctx.lineTo(x - 10, y + 0 + sway)
+    ctx.lineTo(x - 8, y - 4 + sway)
+    ctx.closePath()
+    ctx.fill()
+
+    // Long arms dragging near ground
+    ctx.fillStyle = colors.primary
+    ctx.fillRect(x - 26, y - 4 + sway, 10, 22)
+    ctx.fillRect(x + 16, y - 4 + sway, 10, 22)
+    // Knuckles on ground
+    ctx.beginPath()
+    ctx.arc(x - 22, y + 18 + sway, 5, 0, Math.PI * 2)
+    ctx.arc(x + 22, y + 18 + sway, 5, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Stubby legs
+    ctx.fillStyle = colors.secondary
+    ctx.fillRect(x - 10, y + 8 + sway, 8, 12)
+    ctx.fillRect(x + 2, y + 8 + sway, 8, 12)
+
+    // Eyes
+    ctx.fillStyle = '#ff8800'
+    ctx.fillRect(x - 18, y - 17 + sway, 4, 4)
+    ctx.fillRect(x - 10, y - 17 + sway, 4, 4)
+  } else if (enemyId === 'stone_golem_jungle') {
+    // Ancient golem - blocky with moss and vines growing on it
+    ctx.fillStyle = colors.primary
+
+    // Body
+    ctx.fillRect(x - 14, y - 12, 28, 22)
+
+    // Head
+    ctx.fillStyle = colors.secondary
+    ctx.fillRect(x - 10, y - 26, 20, 14)
+
+    // Moss patches
+    ctx.fillStyle = '#4a8a2a'
+    ctx.fillRect(x - 14, y - 12, 8, 6)
+    ctx.fillRect(x + 4, y - 4, 10, 5)
+    ctx.fillRect(x - 10, y + 4, 6, 6)
+
+    // Arms (chunky stone)
+    ctx.fillStyle = colors.primary
+    ctx.fillRect(x - 24, y - 10, 10, 18)
+    ctx.fillRect(x + 14, y - 10, 10, 18)
+
+    // Vine wrapping on arm
+    ctx.strokeStyle = '#2a5a1a'
+    ctx.lineWidth = 2
+    ctx.beginPath()
+    ctx.moveTo(x - 20, y - 8)
+    ctx.lineTo(x - 18, y - 2)
+    ctx.lineTo(x - 20, y + 4)
+    ctx.stroke()
+
+    // Eyes (amber glow)
+    ctx.fillStyle = '#aa7700'
+    ctx.fillRect(x - 6, y - 22, 5, 5)
+    ctx.fillRect(x + 1, y - 22, 5, 5)
+
+    // Crack lines
+    ctx.strokeStyle = colors.outline
+    ctx.lineWidth = 1
+    ctx.beginPath()
+    ctx.moveTo(x - 4, y - 8)
+    ctx.lineTo(x - 2, y + 2)
+    ctx.lineTo(x + 3, y + 5)
+    ctx.stroke()
+  } else if (enemyId === 'vine_lurker') {
+    // Vine lurker - serpentine mass of vines with glowing eyes
+    const slither = animationFrame * 0.15
+
+    // Main vine body (sinuous)
+    ctx.strokeStyle = colors.primary
+    ctx.lineWidth = 9
+    ctx.lineCap = 'round'
+    ctx.beginPath()
+    ctx.moveTo(x + 18, y + 10)
+    ctx.quadraticCurveTo(x + 8, y - 8 + Math.sin(slither) * 5, x, y - 4)
+    ctx.quadraticCurveTo(x - 8, y + 5 + Math.sin(slither + 1) * 5, x - 18, y - 2)
+    ctx.stroke()
+
+    // Secondary vine
+    ctx.strokeStyle = colors.secondary
+    ctx.lineWidth = 5
+    ctx.beginPath()
+    ctx.moveTo(x + 18, y + 10)
+    ctx.quadraticCurveTo(x + 8, y - 8 + Math.sin(slither) * 5, x, y - 4)
+    ctx.quadraticCurveTo(x - 8, y + 5 + Math.sin(slither + 1) * 5, x - 18, y - 2)
+    ctx.stroke()
+
+    // Reaching tendrils
+    ctx.strokeStyle = colors.primary
+    ctx.lineWidth = 3
+    for (let i = 0; i < 4; i++) {
+      const angle = (i / 4) * Math.PI + Math.sin(slither + i) * 0.4
+      ctx.beginPath()
+      ctx.moveTo(x - 6 + i * 4, y - 4)
+      ctx.lineTo(x - 6 + i * 4 + Math.cos(angle) * 14, y - 4 - Math.sin(angle) * 14)
+      ctx.stroke()
+    }
+
+    // Leaf clusters
+    ctx.fillStyle = '#3a6a1a'
+    for (let i = 0; i < 3; i++) {
+      const lx = x - 8 + i * 8
+      const ly = y - 8 + Math.sin(slither + i) * 3
+      ctx.beginPath()
+      ctx.ellipse(lx, ly, 5, 3, i * 0.5, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Glowing eyes in the vines
+    ctx.fillStyle = '#88ff44'
+    ctx.beginPath()
+    ctx.arc(x - 4, y - 6, 3, 0, Math.PI * 2)
+    ctx.arc(x + 4, y - 6, 3, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = '#000'
+    ctx.beginPath()
+    ctx.arc(x - 4, y - 6, 1.5, 0, Math.PI * 2)
+    ctx.arc(x + 4, y - 6, 1.5, 0, Math.PI * 2)
+    ctx.fill()
+  } else if (enemyId === 'forest_guardian') {
+    // Forest guardian - treant-like entity, bark body, branch arms
+    const breathe = Math.sin(animationFrame * 0.1) * 1
+
+    // Root legs
+    ctx.fillStyle = colors.outline
+    ctx.beginPath()
+    ctx.moveTo(x - 10, y + 12 + breathe)
+    ctx.lineTo(x - 18, y + 26)
+    ctx.lineTo(x - 12, y + 22)
+    ctx.lineTo(x - 14, y + 30)
+    ctx.stroke()
+    ctx.strokeStyle = colors.outline
+    ctx.lineWidth = 4
+    ctx.beginPath()
+    ctx.moveTo(x - 6, y + 14 + breathe)
+    ctx.lineTo(x - 4, y + 28)
+    ctx.stroke()
+    ctx.beginPath()
+    ctx.moveTo(x + 8, y + 14 + breathe)
+    ctx.lineTo(x + 10, y + 28)
+    ctx.stroke()
+    ctx.beginPath()
+    ctx.moveTo(x + 12, y + 12 + breathe)
+    ctx.lineTo(x + 20, y + 26)
+    ctx.stroke()
+
+    // Trunk body
+    ctx.fillStyle = colors.primary
+    ctx.fillRect(x - 14, y - 14 + breathe, 28, 28)
+
+    // Bark texture lines
+    ctx.strokeStyle = colors.outline
+    ctx.lineWidth = 1
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath()
+      ctx.moveTo(x - 12 + i * 8, y - 14 + breathe)
+      ctx.quadraticCurveTo(x - 10 + i * 8, y + breathe, x - 12 + i * 8, y + 14 + breathe)
+      ctx.stroke()
+    }
+
+    // Branch arms
+    ctx.strokeStyle = colors.outline
+    ctx.lineWidth = 6
+    ctx.lineCap = 'round'
+    const branchSway = Math.sin(animationFrame * 0.08) * 4
+    ctx.beginPath()
+    ctx.moveTo(x - 14, y - 4 + breathe)
+    ctx.lineTo(x - 32, y - 20 + branchSway)
+    ctx.stroke()
+    ctx.lineWidth = 3
+    ctx.beginPath()
+    ctx.moveTo(x - 32, y - 20 + branchSway)
+    ctx.lineTo(x - 40, y - 32 + branchSway)
+    ctx.moveTo(x - 32, y - 20 + branchSway)
+    ctx.lineTo(x - 44, y - 16 + branchSway)
+    ctx.stroke()
+
+    ctx.lineWidth = 6
+    ctx.beginPath()
+    ctx.moveTo(x + 14, y - 4 + breathe)
+    ctx.lineTo(x + 32, y - 20 - branchSway)
+    ctx.stroke()
+    ctx.lineWidth = 3
+    ctx.beginPath()
+    ctx.moveTo(x + 32, y - 20 - branchSway)
+    ctx.lineTo(x + 40, y - 32 - branchSway)
+    ctx.moveTo(x + 32, y - 20 - branchSway)
+    ctx.lineTo(x + 44, y - 16 - branchSway)
+    ctx.stroke()
+
+    // Head (gnarled)
+    ctx.fillStyle = colors.secondary
+    ctx.beginPath()
+    ctx.ellipse(x, y - 20 + breathe, 12, 10, 0, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Moss on top
+    ctx.fillStyle = '#5aaa2a'
+    ctx.beginPath()
+    ctx.ellipse(x, y - 26 + breathe, 10, 5, 0, Math.PI, 0)
+    ctx.fill()
+
+    // Eyes (eerie green glow)
+    ctx.fillStyle = '#88ff44'
+    ctx.beginPath()
+    ctx.arc(x - 5, y - 21 + breathe, 3, 0, Math.PI * 2)
+    ctx.arc(x + 5, y - 21 + breathe, 3, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = '#003300'
+    ctx.beginPath()
+    ctx.arc(x - 5, y - 21 + breathe, 1.5, 0, Math.PI * 2)
+    ctx.arc(x + 5, y - 21 + breathe, 1.5, 0, Math.PI * 2)
+    ctx.fill()
+  } else if (enemyId === 'giant_ape') {
+    // Giant ape - large knuckle-walking gorilla
+    const breathe = Math.sin(animationFrame * 0.12) * 2
+    const beat = animationFrame % 60 < 10 // chest-beating animation
+
+    // Massive body
+    ctx.fillStyle = colors.primary
+    ctx.beginPath()
+    ctx.ellipse(x, y - 4 + breathe, 22, 18, 0, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Chest (lighter)
+    ctx.fillStyle = colors.secondary
+    ctx.beginPath()
+    ctx.ellipse(x, y - 4 + breathe, 12, 10, 0, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Head
+    ctx.fillStyle = colors.primary
+    ctx.beginPath()
+    ctx.arc(x - 4, y - 22 + breathe, 14, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Pronounced brow ridge
+    ctx.fillStyle = colors.outline
+    ctx.fillRect(x - 16, y - 28 + breathe, 26, 5)
+
+    // Face
+    ctx.fillStyle = colors.secondary
+    ctx.beginPath()
+    ctx.ellipse(x - 2, y - 18 + breathe, 8, 7, 0, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Nostrils
+    ctx.fillStyle = '#1a0a00'
+    ctx.beginPath()
+    ctx.arc(x - 5, y - 18 + breathe, 2, 0, Math.PI * 2)
+    ctx.arc(x + 2, y - 18 + breathe, 2, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Eyes (deep-set, under brow)
+    ctx.fillStyle = '#cc6600'
+    ctx.beginPath()
+    ctx.arc(x - 10, y - 26 + breathe, 3, 0, Math.PI * 2)
+    ctx.arc(x + 2, y - 26 + breathe, 3, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = '#000'
+    ctx.beginPath()
+    ctx.arc(x - 10, y - 26 + breathe, 1.5, 0, Math.PI * 2)
+    ctx.arc(x + 2, y - 26 + breathe, 1.5, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Long arms (knuckle-walking or raised if beating chest)
+    ctx.fillStyle = colors.primary
+    // Left arm
+    ctx.fillRect(x - 34, y - 8 + breathe, 14, beat ? 12 : 20)
+    // Right arm
+    ctx.fillRect(x + 20, y - 8 + breathe, 14, beat ? 12 : 20)
+    // Fists
+    ctx.beginPath()
+    ctx.arc(x - 28, beat ? y - 10 + breathe : y + 14 + breathe, 7, 0, Math.PI * 2)
+    ctx.arc(x + 28, beat ? y - 10 + breathe : y + 14 + breathe, 7, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Stubby legs
+    ctx.fillStyle = colors.secondary
+    ctx.fillRect(x - 14, y + 12 + breathe, 10, 14)
+    ctx.fillRect(x + 4, y + 12 + breathe, 10, 14)
+
+    // Beating chest effect
+    if (beat) {
+      ctx.fillStyle = 'rgba(255, 200, 50, 0.3)'
+      ctx.beginPath()
+      ctx.arc(x, y - 4 + breathe, 20, 0, Math.PI * 2)
+      ctx.fill()
+    }
   } else if (enemyId === 'sepron') {
     // Sepron - large sea serpent boss
     const undulate = animationFrame * 0.1
@@ -760,6 +1138,128 @@ export function drawEnemySprite(
         ctx.fill()
       }
       ctx.globalAlpha = 1.0
+    }
+  } else if (enemyId === 'arcta') {
+    // Arcta the Mountain Giant - enormous fur-covered giant
+    const breathe = Math.sin(animationFrame * 0.08) * 3
+    const stomp = animationFrame % 80 < 8 // ground stomp animation
+
+    // Ground shockwave during stomp
+    if (stomp) {
+      ctx.strokeStyle = 'rgba(180, 140, 80, 0.5)'
+      ctx.lineWidth = 3
+      ctx.beginPath()
+      ctx.ellipse(x, y + 38, 50 + (animationFrame % 8) * 8, 12, 0, 0, Math.PI * 2)
+      ctx.stroke()
+    }
+
+    // Huge body
+    ctx.fillStyle = colors.primary
+    ctx.beginPath()
+    ctx.ellipse(x, y - 2 + breathe, 34, 28, 0, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Shaggy fur texture (layered ellipses)
+    ctx.fillStyle = colors.secondary
+    ctx.beginPath()
+    ctx.ellipse(x - 20, y - 10 + breathe, 14, 8, -0.4, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.beginPath()
+    ctx.ellipse(x + 18, y - 8 + breathe, 14, 8, 0.4, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.beginPath()
+    ctx.ellipse(x, y + 14 + breathe, 18, 10, 0, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Head (huge)
+    ctx.fillStyle = colors.primary
+    ctx.beginPath()
+    ctx.arc(x + 2, y - 32 + breathe, 20, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Heavy brow
+    ctx.fillStyle = colors.outline
+    ctx.fillRect(x - 18, y - 44 + breathe, 38, 8)
+
+    // Fur on cheeks
+    ctx.fillStyle = colors.secondary
+    ctx.beginPath()
+    ctx.ellipse(x - 16, y - 34 + breathe, 8, 10, -0.3, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.beginPath()
+    ctx.ellipse(x + 20, y - 34 + breathe, 8, 10, 0.3, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Flat nose
+    ctx.fillStyle = colors.outline
+    ctx.beginPath()
+    ctx.ellipse(x + 4, y - 32 + breathe, 7, 5, 0, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = '#1a0a00'
+    ctx.beginPath()
+    ctx.arc(x + 1, y - 33 + breathe, 2.5, 0, Math.PI * 2)
+    ctx.arc(x + 8, y - 33 + breathe, 2.5, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Deep-set glowing eyes
+    ctx.fillStyle = '#dd8800'
+    ctx.beginPath()
+    ctx.arc(x - 6, y - 40 + breathe, 5, 0, Math.PI * 2)
+    ctx.arc(x + 14, y - 40 + breathe, 5, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = '#000000'
+    ctx.beginPath()
+    ctx.arc(x - 6, y - 40 + breathe, 2.5, 0, Math.PI * 2)
+    ctx.arc(x + 14, y - 40 + breathe, 2.5, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Massive arms
+    ctx.fillStyle = colors.primary
+    // Left arm
+    ctx.fillRect(x - 54, y - 16 + breathe, 22, 36)
+    ctx.fillRect(x - 52, y - 18 + breathe, 18, 6) // shoulder bulge
+    // Right arm
+    ctx.fillRect(x + 32, y - 16 + breathe, 22, 36)
+    ctx.fillRect(x + 34, y - 18 + breathe, 18, 6)
+
+    // Giant fists
+    ctx.fillStyle = colors.secondary
+    ctx.beginPath()
+    ctx.arc(x - 44, stomp ? y + 14 + breathe : y + 22 + breathe, 12, 0, Math.PI * 2)
+    ctx.arc(x + 44, stomp ? y + 14 + breathe : y + 22 + breathe, 12, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Knuckle lines
+    ctx.strokeStyle = colors.outline
+    ctx.lineWidth = 1.5
+    for (let i = 0; i < 3; i++) {
+      const fy = stomp ? y + 14 + breathe : y + 22 + breathe
+      ctx.beginPath()
+      ctx.moveTo(x - 52 + i * 6, fy - 6)
+      ctx.lineTo(x - 52 + i * 6, fy + 2)
+      ctx.stroke()
+      ctx.beginPath()
+      ctx.moveTo(x + 36 + i * 6, fy - 6)
+      ctx.lineTo(x + 36 + i * 6, fy + 2)
+      ctx.stroke()
+    }
+
+    // Massive legs
+    ctx.fillStyle = colors.primary
+    ctx.fillRect(x - 22, y + 22 + breathe, 18, 20)
+    ctx.fillRect(x + 4, y + 22 + breathe, 18, 20)
+
+    // Feet
+    ctx.fillStyle = colors.outline
+    ctx.fillRect(x - 26, stomp ? y + 40 + breathe + 4 : y + 40 + breathe, 22, 8)
+    ctx.fillRect(x + 4, stomp ? y + 40 + breathe + 4 : y + 40 + breathe, 22, 8)
+
+    // Stomp dust cloud
+    if (stomp) {
+      ctx.fillStyle = 'rgba(200, 180, 140, 0.4)'
+      ctx.beginPath()
+      ctx.ellipse(x, y + 46, 40, 10, 0, 0, Math.PI * 2)
+      ctx.fill()
     }
   }
 
